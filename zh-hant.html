@@ -195,6 +195,77 @@ body { background: #83a731 !important; }
 	<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
 	<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+<style id="intl2">
+.en2, .en2 * { font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif !important; box-sizing: border-box; }
+.en2 h1, .en2 h2, .en2 .en2-name, .en2 .en2-kr { font-family: 'Songti TC', 'Noto Serif TC', 'PMingLiU', serif !important; }
+.en2 { max-width: 680px; margin: 0 auto; color: #2b3440; }
+.en2-card { background: #fff; border-radius: 24px; padding: 36px 32px; margin-bottom: 16px; }
+.en2 h1 { font-size: 30px; line-height: 1.25; color: #16263d; margin: 0 0 6px; font-weight: 700; letter-spacing: -0.3px; }
+.en2-kr { font-size: 16px; color: #8b95a1; margin: 0 0 18px; }
+.en2 .kj-answer { font-size: 16px !important; line-height: 1.7 !important; color: #4e5968 !important; margin: 0 0 22px !important; text-align: left !important; background: none !important; padding: 0 !important; border: 0 !important; }
+.en2 .kj-answer strong { color: #16263d; }
+.en2-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
+.en2-chips li { font-size: 14px; font-weight: 600; color: #6B8A28; background: #F2F6E9; border-radius: 999px; padding: 8px 14px; }
+.en2-chips li::before { content: '✓ '; }
+.en2-cta { display: flex; gap: 10px; flex-wrap: wrap; }
+.en2-btn { flex: 1 1 180px; text-align: center; text-decoration: none !important; font-size: 16px; font-weight: 700; padding: 15px 18px; border-radius: 14px; }
+.en2-btn.primary { background: #83a731; color: #fff !important; }
+.en2-btn.ghost { background: #f5f8ee; color: #16263d !important; }
+.en2 h2 { font-size: 22px; color: #16263d; margin: 0 0 18px; font-weight: 700; }
+/* remove page-wide list dots inside the new layout */
+.en2 li::before, .en2 .faq-question::before { content: none !important; display: none !important; }
+/* doctor */
+.en2-doc { display: flex; gap: 24px; align-items: center; margin-bottom: 22px; }
+.en2-doc img { width: 120px; height: 150px; object-fit: cover; object-position: top; border-radius: 18px; flex-shrink: 0; }
+.en2-name { font-size: 24px; color: #16263d; margin: 0 0 4px; font-weight: 700; }
+.en2-role { font-size: 14.5px; color: #6b7684; margin: 0; line-height: 1.6; }
+.en2-badge { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 600; color: #6B8A28; background: #F2F6E9; padding: 6px 12px; border-radius: 999px; text-decoration: none !important; }
+.en2-list { list-style: none !important; margin: 0 !important; padding: 0 !important; }
+.en2-list li { position: relative; padding: 0 0 0 26px !important; margin: 0 0 14px !important; font-size: 16px; line-height: 1.55; color: #2b3440; list-style: none !important; }
+.en2-list li::before { display: block !important; content: '' !important; position: absolute; left: 4px; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: #83a731; }
+.en2-list li small { display: block; font-size: 13.5px; color: #8b95a1; margin-top: 2px; }
+.en2-list li small a { color: #8b95a1 !important; text-decoration: underline; text-underline-offset: 2px; }
+/* info grid */
+.en2-info { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.en2-info .en2-card { margin: 0; padding: 26px 24px; }
+.en2-label { font-size: 13px; font-weight: 700; color: #83a731; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 10px; }
+.en2-hours { width: 100%; border-collapse: collapse; font-size: 15px; }
+.en2-hours td { padding: 7px 0; border-bottom: 1px solid #ebeef2; vertical-align: top; }
+.en2-hours tr:last-child td { border-bottom: 0; }
+.en2-hours td:first-child { color: #6b7684; width: 42%; }
+.en2-hours td:last-child { font-weight: 600; color: #16263d; text-align: right; }
+.en2-hours .off td:last-child { color: #8b95a1; font-weight: 400; }
+.en2-addr { font-style: normal; font-size: 15px; line-height: 1.7; color: #2b3440; margin: 0 0 14px; }
+.en2-addr b { color: #16263d; }
+.en2-link { font-size: 15px; font-weight: 700; color: #6B8A28 !important; text-decoration: none !important; }
+/* services */
+.en2-svc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; list-style: none !important; margin: 0 !important; padding: 0 !important; }
+.en2-svc li { background: #f5f8ee; border-radius: 14px; padding: 14px 16px !important; font-size: 15px; font-weight: 600; color: #16263d; list-style: none !important; }
+.en2-svc li::before { content: none !important; }
+.en2-svc li span { display: block; font-size: 13px; font-weight: 400; color: #6b7684; margin-top: 2px; }
+/* faq (same markup and script as before) */
+.en2 .faq-list { list-style: none !important; margin: 0 !important; padding: 0 !important; }
+.en2 .faq-item { border-bottom: 1px solid #ebeef2; padding: 0 !important; }
+.en2 .faq-item::before { content: none !important; }
+.en2 .faq-question { font-size: 16px !important; font-weight: 600 !important; color: #16263d !important; padding: 18px 0 !important; }
+.en2 .faq-answer p { font-size: 15px !important; line-height: 1.7 !important; color: #4e5968 !important; }
+/* blog */
+.en2-blog { list-style: none !important; margin: 0 !important; padding: 0 !important; }
+.en2-blog li { padding: 0 !important; border-bottom: 1px solid #ebeef2; }
+.en2-blog li:last-child { border-bottom: 0; }
+.en2-blog li::before { content: none !important; }
+.en2-blog a { display: flex; justify-content: space-between; gap: 12px; padding: 16px 0; font-size: 16px; font-weight: 600; color: #16263d !important; text-decoration: none !important; }
+.en2-blog a::after { content: '→'; color: #83a731; }
+@media (max-width: 600px) {
+  .en2-card { padding: 28px 20px; border-radius: 20px; }
+  .en2 h1 { font-size: 26px; }
+  .en2-info, .en2-svc { grid-template-columns: 1fr; }
+  .en2-doc { gap: 16px; }
+  .en2-doc img { width: 96px; height: 124px; }
+  .en2-name { font-size: 21px; }
+}
+</style>
 </head>
 <body>
 
@@ -204,309 +275,55 @@ body { background: #83a731 !important; }
 </div>
 
 <div class="cn-wrapper">
-<div class="cn-card">
+<div class="en2">
 
-	<h1>金周仁內科</h1>
-	<p class="clinic-kr">김주인내과</p>
+  <section class="en2-card">
+    <h1>金周仁內科</h1>
+    <p class="en2-kr">김주인내과 · 釜山 西面</p>
+    <p class="kj-answer"><strong>金周仁內科</strong>（김주인내과）是位於釜山西面的內科診所，從西面站7號出口步行5分鐘即到。院長曾在仁濟大學釜山白醫院擔任內科教授14年，並在美國華盛頓大學醫學院進修。無需預約，可直接就診。</p>
+    <ul class="en2-chips"><li>院長可用英語溝通</li><li>無需預約</li><li>西面站7號出口步行5分鐘</li></ul>
+    <div class="en2-cta">
+      <a class="en2-btn primary" href="tel:051-802-7550">致電 051-802-7550</a>
+      <a class="en2-btn ghost" href="https://naver.me/xkHLO5dn" target="_blank" rel="noopener noreferrer">檢視地圖</a>
+    </div>
+  </section>
 
-	<div class="credential-highlight">
-		<p class="credential-lead">曾赴美國華盛頓大學醫學院（聖路易斯）及巴恩斯-猶太醫院進修研修</p>
-	</div>
-
-	<h2>院長介紹</h2>
-<div class="kji-card">
-
-  <!-- banner -->
-  <div class="kji-card-banner">
-    <div class="kji-card-banner-inner">
-      <div class="kji-card-bar"></div>
-      <div class="kji-card-banner-text">
-        <p class="kji-banner-sub"><a href="https://www.busan.com/view/busan/view.php?code=20060725000117" target="_blank" rel="noopener noreferrer" title="釜山日報“最佳醫生”原文報道（韓文）" style="color:inherit;font-family:inherit !important;text-decoration:underline;text-underline-offset:2px;">釜山日報</a>“最佳醫生”</p>
-        <p class="kji-banner-main">呼吸與過敏領域專題介紹</p>
+  <section class="en2-card">
+    <h2>院長介紹</h2>
+    <div class="en2-doc">
+      <img src="/images/custom/doctor-portrait.jpg" alt="金周仁 院長" width="220" height="292" loading="lazy">
+      <div>
+        <p class="en2-name">金周仁 院長</p>
+        <p class="en2-role">醫學博士<br>內科專科醫師（呼吸·過敏）</p>
+        <a class="en2-badge" href="https://www.busan.com/view/busan/view.php?code=20060725000117" target="_blank" rel="noopener noreferrer">釜山日報“最佳醫生”專題介紹</a>
       </div>
     </div>
-    <div class="kji-card-lung" aria-hidden="true">
-      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" width="72" height="72">
-        <path d="M40 8 C40 8 38 14 38 20 C38 26 40 28 40 28 C40 28 42 26 42 20 C42 14 40 8 40 8Z" stroke="#a8d4e8" stroke-width="1.5" fill="none"/>
-        <path d="M38 22 C34 22 22 24 16 32 C10 40 10 52 14 60 C18 68 26 70 30 68 C34 66 36 60 36 54 L36 28" stroke="#a8d4e8" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <path d="M42 22 C46 22 58 24 64 32 C70 40 70 52 66 60 C62 68 54 70 50 68 C46 66 44 60 44 54 L44 28" stroke="#a8d4e8" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <path d="M22 44 C22 44 18 46 16 50" stroke="#a8d4e8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-        <path d="M58 44 C58 44 62 46 64 50" stroke="#a8d4e8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-      </svg>
-    </div>
+    <ul class="en2-list">
+      <li>仁濟大學釜山白醫院 內科教授（14年）</li><li>美國華盛頓大學醫學院及Barnes-Jewish醫院進修</li><li>美國華盛頓大學醫學院呼吸科哮喘研究論文共同作者<small><a href="https://pubmed.ncbi.nlm.nih.gov/12628993/" target="_blank" rel="noopener noreferrer">Chest，2003</a></small></li><li>糖尿病、高血壓、哮喘 1級醫療機構<small>與延世大學Severance醫院、國立癌症中心一同連續3年</small></li><li>大韓哮喘研究會 運營委員</li><li>釜山日報“最佳醫生”專題介紹（肺癌及哮喘領域）<small><a href="https://www.busan.com/view/busan/view.php?code=20060725000117" target="_blank" rel="noopener noreferrer">釜山日報，2006</a></small></li>
+    </ul>
+  </section>
+
+  <div class="en2-info">
+    <section class="en2-card">
+      <p class="en2-label">診療時間</p>
+      <table class="en2-hours"><tr><td>週一至週五</td><td>上午9:15 – 下午6:15</td></tr><tr><td>午休</td><td>中午12:50 – 下午1:50</td></tr><tr><td>週六</td><td>上午9:15 – 下午2:00<br><span style="font-weight:400;color:#8b95a1;font-size:13px">無午休</span></td></tr><tr class="off"><td>週日及公休日</td><td>休診</td></tr></table>
+    </section>
+    <section class="en2-card">
+      <p class="en2-label">地址</p>
+      <address class="en2-addr"><b>青石大廈 8樓</b><br>釜山 釜山鎮區 西面路64<br>西面站7號出口步行5分鐘</address>
+      <a class="en2-link" href="https://naver.me/xkHLO5dn" target="_blank" rel="noopener noreferrer">在Naver地圖檢視 →</a>
+    </section>
   </div>
+  <div style="height:16px"></div>
 
-  <!-- photo + career -->
-  <div class="kji-card-body">
+  <section class="en2-card">
+    <h2>診療科目</h2>
+    <ul class="en2-svc"><li>慢性咳嗽<span>咳嗽持續3週以上</span></li><li>哮喘·過敏<span>院內可做過敏檢查</span></li><li>慢性阻塞性肺疾病<span>COPD</span></li><li>糖尿病·高血壓<span>長期管理</span></li><li>肺功能檢查<span>用於哮喘、COPD診斷</span></li><li>胃內窺鏡<span>可選鎮靜或一般</span></li><li>超音波檢查<span>腹部·甲狀腺</span></li><li>健康體檢<span>綜合健康體檢</span></li></ul>
+  </section>
 
-    <div class="kji-card-photo-wrap">
-      <img src="/images/custom/doctor-portrait.jpg" alt="金周仁院長 呼吸內科專科醫師" class="kji-card-photo" width="220" height="292" loading="lazy">
-    </div>
-
-    <div class="kji-card-info">
-      <h2 class="kji-doctor-name">金周仁 <span class="kji-doctor-wonjang">院長</span></h2>
-      <p class="kji-doctor-degree">（醫學博士 / 內科專科醫師）</p>
-      <div class="kji-card-sep"><span class="kji-card-plus">✚</span></div>
-      <div class="kji-yakryeok-head">
-        <span class="kji-yakryeok-icon-circle">
-          <svg viewBox="0 0 20 20" fill="none" width="18" height="18"><rect x="3" y="2" width="14" height="16" rx="2" stroke="white" stroke-width="1.5"/><line x1="6" y1="7" x2="14" y2="7" stroke="white" stroke-width="1.2"/><line x1="6" y1="10" x2="14" y2="10" stroke="white" stroke-width="1.2"/><line x1="6" y1="13" x2="11" y2="13" stroke="white" stroke-width="1.2"/></svg>
-        </span>
-        <span class="kji-yakryeok-label">履歷</span>
-      </div>
-      <ul class="kji-yakryeok-list">
-        <li>內科專科醫師</li>
-        <li>仁濟大學 釜山白醫院 內科教授</li>
-        <li>美國華盛頓大學醫學院及Barnes-Jewish醫院進修</li>
-        <li>美國華盛頓大學醫學院呼吸科哮喘研究論文共同作者<br><span class="kji-note">（<a href="https://pubmed.ncbi.nlm.nih.gov/12628993/" target="_blank" rel="noopener noreferrer" title="PubMed論文資訊" style="color:inherit;font-family:inherit !important;text-decoration:underline;text-underline-offset:2px;">Chest，2003</a>）</span></li>
-        <li>糖尿病、高血壓、哮喘 1級醫療機構<br><span class="kji-note">（與<span class="kji-crimson">延世大學Severance醫院、國立癌症中心</span>一同連續3年）</span></li>
-        <li>大韓哮喘研究會 運營委員</li>
-        <li>釜山地區大學醫院教授評選的“最佳醫生”<br><span class="kji-note">（肺癌及哮喘領域，<a href="https://www.busan.com/view/busan/view.php?code=20060725000117" target="_blank" rel="noopener noreferrer" title="釜山日報“最佳醫生”原文報道（韓文）" style="color:inherit;font-family:inherit !important;text-decoration:underline;text-underline-offset:2px;">釜山日報</a>）</span></li>
-      </ul>
-    </div>
-
-  </div>
-</div>
-
-<style>
-/* Force JejuMyeongjo serif across the profile card + review callout
-   (beats skin5004/style.css's `p { Spoqa sans !important }`) */
-.kji-card, .kji-card *,
-.kji-review-callout, .kji-review-callout * {
-  font-family: 'Noto Serif TC', 'Noto Serif SC', 'PMingLiU', 'SimSun', 'Microsoft JhengHei', 'Microsoft YaHei', serif !important;
-}
-/* ── Card wrapper ── */
-.kji-card {
-  max-width: 650px;
-  margin: 20px auto 28px;
-  background: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 2px 16px rgba(0,0,0,0.09);
-  overflow: hidden;
-  font-family: 'Noto Serif TC', 'Noto Serif SC', 'PMingLiU', 'SimSun', 'Microsoft JhengHei', 'Microsoft YaHei', serif !important;
-  position: relative;
-}
-
-/* ── Banner ── */
-.kji-card-banner {
-  background: #ffffff;
-  padding: 22px 28px 18px;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  border-bottom: 1px solid #e8f0f8;
-}
-.kji-card-banner-inner {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-}
-.kji-card-bar {
-  width: 5px;
-  min-height: 54px;
-  background: #13a489;
-  border-radius: 3px;
-  flex-shrink: 0;
-  margin-top: 3px;
-}
-.kji-banner-sub {
-  font-size: 16px !important;
-  color: #13a489 !important;
-  margin: 0 0 4px !important;
-  font-weight: 400 !important;
-  line-height: 1.3 !important;
-}
-.kji-banner-main {
-  font-size: 22px !important;
-  color: #0d2e6e !important;
-  margin: 0 !important;
-  font-weight: 700 !important;
-  line-height: 1.3 !important;
-}
-.kji-banner-main strong {
-  font-size: inherit !important;
-  font-weight: 700 !important; /* 900 fell back to gothic — Jeju is single-weight, 700 synthesizes as serif */
-  color: #0d2e6e !important;
-}
-.kji-card-lung {
-  flex-shrink: 0;
-  opacity: 0.85;
-  margin-top: 4px;
-}
-
-/* ── Body ── */
-.kji-card-body {
-  display: flex;
-  gap: 0;
-  padding: 28px 28px 32px;
-  align-items: center;
-  position: relative;
-}
-/* blue decoration bottom-left */
-.kji-card-body::before {
-  content: '';
-  position: absolute;
-  bottom: -10px;
-  left: -10px;
-  width: 100px;
-  height: 80px;
-  background: radial-gradient(ellipse at 30% 80%, #b8ddf4 0%, transparent 70%);
-  pointer-events: none;
-}
-
-/* ── Photo ── */
-.kji-card-photo-wrap {
-  flex-shrink: 0;
-  width: 190px;
-  margin-right: 28px;
-}
-.kji-card-photo {
-  width: 190px !important;
-  height: auto !important;
-  border-radius: 14px !important;
-  display: block !important;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.12) !important;
-}
-
-/* ── Info ── */
-.kji-card-info {
-  flex: 1;
-  min-width: 0;
-}
-.kji-doctor-name {
-  font-size: 30px !important;
-  font-weight: 700 !important; /* 900 fell back to gothic; Jeju is single-weight, 700 synthesizes as serif */
-  color: #0d2e6e !important;
-  margin: 0 0 4px !important;
-  padding: 0 !important;
-  border: none !important;
-  line-height: 1.2 !important;
-  letter-spacing: -1px !important;
-}
-.kji-doctor-wonjang {
-  font-size: 20px !important;
-  font-weight: 500 !important;
-  color: #0d2e6e !important;
-  letter-spacing: 0 !important;
-}
-.kji-doctor-degree {
-  font-size: 15px !important;
-  color: #555 !important;
-  margin: 0 0 14px !important;
-  font-weight: 400 !important;
-}
-.kji-card-sep {
-  text-align: center;
-  margin: 10px 0 14px;
-  position: relative;
-}
-.kji-card-sep::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: #c8d8e8;
-}
-.kji-card-plus {
-  position: relative;
-  background: #fff;
-  padding: 0 8px;
-  color: #13a489;
-  font-size: 16px;
-  font-weight: 700;
-}
-.kji-yakryeok-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-.kji-yakryeok-icon-circle {
-  width: 34px;
-  height: 34px;
-  background: #13a489;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.kji-yakryeok-label {
-  font-size: 20px !important;
-  font-weight: 700 !important;
-  color: #0d2e6e !important;
-}
-.kji-yakryeok-list {
-  margin: 0 !important;
-  padding: 0 0 0 18px !important;
-  list-style: disc !important;
-}
-.kji-yakryeok-list li {
-  font-size: 16px !important;
-  color: #1a2e44 !important;
-  line-height: 1.85 !important;
-  margin-bottom: 2px !important;
-}
-.kji-note {
-  font-size: 13px !important;
-  color: #666 !important;
-}
-.kji-crimson {
-  color: crimson !important;
-  font-weight: 700 !important;
-}
-
-/* page lists add a '· ' bullet and padding; not inside the card */
-.kji-card .kji-yakryeok-list li::before { content: none !important; }
-.kji-card .kji-yakryeok-list li { padding: 0 !important; }
-
-/* ── Mobile ── */
-@media (max-width: 600px) {
-  .kji-card { margin: 16px 0 20px; border-radius: 12px; }
-  .kji-card-banner { padding: 18px 18px 14px; }
-  .kji-banner-sub { font-size: 13px !important; }
-  .kji-banner-main { font-size: 17px !important; }
-  .kji-banner-main strong { font-size: inherit !important; }
-  .kji-card-lung { display: none; }
-  .kji-card-body { flex-direction: column; padding: 20px 18px 24px; gap: 18px; }
-  .kji-card-photo-wrap { width: 100%; margin-right: 0; text-align: center; }
-  .kji-card-photo { width: 160px !important; margin: 0 auto; }
-  .kji-doctor-name { font-size: 26px !important; }
-  .kji-yakryeok-label { font-size: 22px !important; }
-  .kji-yakryeok-list li { font-size: 16.5px !important; line-height: 1.9 !important; }
-  .kji-note { font-size: 14px !important; }
-}
-</style>
-
-	<h2>診療科目</h2>
-	<ul>
-		<li>慢性咳嗽門診</li>
-		<li>哮喘·過敏</li>
-		<li>慢性阻塞性肺疾病 (COPD)</li>
-		<li>糖尿病·高血壓管理</li>
-		<li>肺功能檢查</li>
-		<li>胃內窺鏡</li>
-		<li>超音波檢查 (腹部·甲狀腺)</li>
-		<li>綜合健康體檢</li>
-	</ul>
-
-	<h2>地址</h2>
-	<address>
-		釜山 釜山鎮區 西面路64 青石大廈 8樓<br>
-		(西面站7號出口步行5分鐘)
-	</address>
-	<a class="map-btn" href="https://naver.me/xkHLO5dn" target="_blank" rel="noopener noreferrer">Naver地圖</a>
-
-	<h2>診療時間</h2>
-	<table class="hours-table">
-		<tr><td>平日</td><td>09:15 – 18:15</td></tr>
-		<tr><td>週六</td><td>09:15 – 14:00 (無午休)</td></tr>
-		<tr><td>午休時間</td><td>12:50 – 13:50</td></tr>
-	</table>
-
-	<h2>常見問題</h2>
-	<ul class="faq-list">
+  <section class="en2-card">
+    <h2>常見問題</h2>
+    <ul class="faq-list">
 		<li class="faq-item">
 			<button class="faq-question" aria-expanded="false">需要預約嗎？</button>
 			<div class="faq-answer">
@@ -544,22 +361,12 @@ body { background: #83a731 !important; }
 			</div>
 		</li>
 	</ul>
+  </section>
 
-	<h2>聯絡方式</h2>
-	<p>TEL. 051-802-7550 / 051-802-7552</p>
-
-	<h2>Blog</h2>
-	<style>
-	@keyframes rainbow{0%{color:#ff0000}14%{color:#ff8800}28%{color:#ffdd00}42%{color:#33cc33}57%{color:#3399ff}71%{color:#6633ff}85%{color:#cc33cc}100%{color:#ff0000}}
-	.blog-link{color:#1a2e44;text-decoration:none;font-weight:700;font-size:18px;transition:color 0.3s;font-family:-apple-system,'Hiragino Sans','Noto Sans TC', 'Noto Sans SC','Microsoft JhengHei', 'Microsoft YaHei',sans-serif;}
-	.blog-link:hover{animation:rainbow 1.5s linear infinite;}
-	</style>
-	<ul style="list-style:none;padding:0;margin:0;">
-		<li style="padding:12px 0;border-bottom:1px solid #eee;"><a class="blog-link" href="/blog/han-guo-ren-wei-shen-me-ai-da-dian-di-fu-shan-ying-yang-dian-di-zh-hant.html">韓國人為什麼愛打點滴？在釜山打營養點滴前要知道的事</a></li>
-		<li style="padding:12px 0;border-bottom:1px solid #eee;"><a class="blog-link" href="/blog/wai-guo-ren-zai-fu-shan-kan-yi-sheng-wan-quan-gong-lue-2026nian-ban--3ija.html">外國人在釜山看醫生完全攻略（2026年版）</a></li>
-		<li style="padding:12px 0;border-bottom:1px solid #eee;"><a class="blog-link" href="/blog/wai-guo-ren-zai-fu-shan-da-liu-gan-yi-miao-zhi-nan-mian-yu-yue-2026ban--43cc.html">外國人在釜山打流感疫苗指南</a></li>
-		<li style="padding:12px 0;border-bottom:1px solid #eee;"><a class="blog-link" href="/blog/zai-fu-shan-ru-he-qu-de-ying-wen-zhen-duan-shu-yeongmun-jindanseo-qian-zheng-bao-xian-da-shi-guan-yong-22j.html">在釜山如何取得英文診斷書</a></li>
-	</ul>
+  <section class="en2-card">
+    <h2>中文指南</h2>
+    <ul class="en2-blog"><li><a href="/blog/han-guo-ren-wei-shen-me-ai-da-dian-di-fu-shan-ying-yang-dian-di-zh-hant.html">韓國人為什麼愛打點滴？在釜山打營養點滴前要知道的事</a></li><li><a href="/blog/wai-guo-ren-zai-fu-shan-kan-yi-sheng-wan-quan-gong-lue-2026nian-ban--3ija.html">外國人在釜山看醫生完全攻略（2026年版）</a></li><li><a href="/blog/wai-guo-ren-zai-fu-shan-da-liu-gan-yi-miao-zhi-nan-mian-yu-yue-2026ban--43cc.html">外國人在釜山打流感疫苗指南</a></li><li><a href="/blog/zai-fu-shan-ru-he-qu-de-ying-wen-zhen-duan-shu-yeongmun-jindanseo-qian-zheng-bao-xian-da-shi-guan-yong-22j.html">在釜山如何取得英文診斷書</a></li></ul>
+  </section>
 
 </div>
 </div>
