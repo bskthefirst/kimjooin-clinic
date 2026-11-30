@@ -33,7 +33,9 @@
 {
   "@context": "https://schema.org",
   "@type": "Physician",
+  "@id": "https://kimjooin.com/Module/CMS/CMS_Srno_39849.html#physician",
   "name": "김주인",
+  "alternateName": ["Joo-In Kim", "Kim Joo-in"],
   "honorificSuffix": "의학박사, 내과전문의",
   "url": "https://kimjooin.com/Module/CMS/CMS_Srno_39849.html",
   "image": "https://kimjooin.com/external/fileupload.drline.net/Editor_images_000001_intro_doctor_01.jpg",
@@ -44,6 +46,7 @@
   ],
   "affiliation": {
     "@type": "MedicalClinic",
+    "@id": "https://kimjooin.com/#clinic",
     "name": "김주인내과",
     "url": "https://kimjooin.com",
     "address": {
@@ -54,7 +57,12 @@
       "addressCountry": "KR"
     }
   },
-  "award": "부산일보 '베스트 닥터' 호흡기·알레르기 부문 소개 (2006)"
+  "award": "부산일보 '베스트 닥터' 호흡기·알레르기 부문 소개 (2006)",
+  "subjectOf": [
+    {"@type": "NewsArticle", "headline": "[베스트 닥터 in 부산] ④ 폐암 & 천식", "datePublished": "2006-07-25", "publisher": {"@type": "Organization", "name": "부산일보"}, "url": "https://www.busan.com/view/busan/view.php?code=20060725000117"},
+    {"@type": "NewsArticle", "headline": "[미세먼지 재앙] '머리부터 발끝까지' 해롭지 않은 곳이 없네", "datePublished": "2019-03-06", "publisher": {"@type": "Organization", "name": "부산일보"}, "url": "https://www.busan.com/view/busan/view.php?code=2019030619201563105"},
+    {"@id": "https://pubmed.ncbi.nlm.nih.gov/12628993/"}
+  ]
 }
 </script>
 <style>
@@ -82,6 +90,7 @@
 {
   "@context": "https://schema.org",
   "@type": "ScholarlyArticle",
+  "@id": "https://pubmed.ncbi.nlm.nih.gov/12628993/",
   "headline": "Developing the epithelial, viral, and allergic paradigm for asthma: Giles F. Filley lecture",
   "datePublished": "2003-03",
   "isPartOf": {"@type": "Periodical", "name": "Chest"},
@@ -91,7 +100,7 @@
     {"@type": "Person", "name": "Michael J. Holtzman"},
     {"@type": "Person", "name": "Eugene Agapov"},
     {"@type": "Person", "name": "Edy Kim"},
-    {"@type": "Person", "name": "Joo-In Kim", "alternateName": "김주인", "url": "https://kimjooin.com/Module/CMS/CMS_Srno_39849.html", "worksFor": {"@type": "MedicalClinic", "name": "김주인내과", "url": "https://kimjooin.com"}},
+    {"@type": "Person", "@id": "https://kimjooin.com/Module/CMS/CMS_Srno_39849.html#physician", "name": "Joo-In Kim", "alternateName": "김주인", "url": "https://kimjooin.com/Module/CMS/CMS_Srno_39849.html", "worksFor": {"@type": "MedicalClinic", "name": "김주인내과", "url": "https://kimjooin.com"}},
     {"@type": "Person", "name": "Jeffrey D. Morton"}
   ],
   "sourceOrganization": {"@type": "CollegeOrUniversity", "name": "Washington University School of Medicine, Division of Pulmonary and Critical Care Medicine"}
@@ -286,11 +295,11 @@
 						<h3>진료시간</h3>
 						<ul>
 
-							<li><span>평일</span> 오전 9:15 ~ 오후 6:15</li>
+							<li><span>평일</span> 오전 9시 15분 ~ 오후 6시 15분</li>
 
-							<li><span>토요일</span> 오전 9:15 ~ 오후 2:00</li>
+							<li><span>토요일</span> 오전 9시 15분 ~ 오후 2시</li>
 
-							<li><span>점심시간</span> 오후 12:50 ~ 오후 1:50</li>
+							<li><span>점심시간</span> 오후 12시 50분 ~ 오후 1시 50분</li>
 
 						</ul>
 						<p>토요일은 점심시간 없이 진료합니다</p>
@@ -618,7 +627,7 @@
 						서면역 7번출구 도보 5분
 					</address>
 					<p class="footer-phones">TEL. 051-802-7550 / 051-802-7552</p>
-					<p class="footer-hours">평일 오전 9:15 ~ 오후 6:15 | 토요일 오전 9:15 ~ 오후 2:00 | 점심 오후 12:50 ~ 오후 1:50<br>토요일은 점심시간 없이 진료합니다</p>
+					<p class="footer-hours">평일 오전 9시 15분 ~ 오후 6시 15분 | 토요일 오전 9시 15분 ~ 오후 2시 | 점심 오후 12시 50분 ~ 오후 1시 50분<br>토요일은 점심시간 없이 진료합니다</p>
 					<p class="footer-lang"><a href="/en.html">EN</a> | <a href="/cn.html">CN</a> | <a href="/zh-hant.html" style="font-family:'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif !important">繁體</a> | <a href="/jp.html">JP</a></p>
 				</div>
 				<!-- /copyright -->

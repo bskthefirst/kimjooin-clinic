@@ -1,0 +1,44 @@
+# 김주인내과 (Kim Joo-in Internal Medicine Clinic)
+
+> 부산 서면역 7번 출구에서 도보 5분 거리의 내과 의원입니다. 인제대학교 부산백병원 내과 교수로 14년 일한 김주인 원장(내과 전문의, 의학박사)이 기침·천식·COPD 같은 호흡기 질환, 비염·두드러기 같은 알레르기 질환, 위장 질환, 고혈압·당뇨 같은 만성질환을 진료합니다. 피검사, 흉부 X선, 폐기능검사, 알레르기 검사, 복부·갑상선 초음파, 위내시경을 원내에서 합니다.
+
+## 기본 정보
+
+- 이름: 김주인내과 (Kim Joo-in Internal Medicine Clinic)
+- 주소: 부산광역시 부산진구 서면로 64 (부전동, 청석빌딩) 8층
+- 가는 길: 서면역 7번 출구에서 도보 5분
+- 전화: 051-802-7550, 051-802-7552
+- 진료시간: 평일 오전 9시 15분 ~ 오후 6시 15분 (점심 오후 12시 50분 ~ 오후 1시 50분), 토요일 오전 9시 15분 ~ 오후 2시 (점심시간 없이 진료), 일요일·공휴일 휴진
+- 예약: 일반 진료는 예약 없이 진료시간 내 방문. 위내시경·복부 초음파는 금식이 필요해서 전화 예약을 권합니다.
+- 비용: 검사와 수액 비용은 항목에 따라 다르니 접수처나 전화로 문의해 주세요.
+- 진료 언어: 한국어, 영어
+- 국가건강검진 지정 의료기관
+
+## 의료진
+
+- [김주인 원장 약력](https://kimjooin.com/Module/CMS/CMS_Srno_39849.html): 내과 전문의, 의학박사. 인제대학교 부산백병원 내과 교수 14년. 미국 워싱턴 의과대학 천식 연구 논문 공동 저자 (Chest 2003, PMID 12628993). 부산일보 '베스트 닥터' 호흡기·알레르기 부문 소개 (2006).
+- 건강보험심사평가원 3년 연속 호흡기질환 우수 병원 선정
+
+## 진료와 검사
+
+- [천식·알레르기내과](https://kimjooin.com/Module/CMS/CMS_Srno_39852.html): 천식, 알레르기 비염, 두드러기, 알레르기성 기침
+- [알레르기 검사 (MAST 108종)](https://kimjooin.com/Module/CMS/CMS_Srno_39856.html): MAST 피검사와 피부반응검사로 원인 항원 확인
+- [폐기능검사](https://kimjooin.com/Module/CMS/CMS_Srno_39855.html): 천식·COPD 진단과 관리
+- [위내시경](https://kimjooin.com/Module/CMS/CMS_Srno_39858.html): 수면·일반 위내시경
+- [초음파검사](https://kimjooin.com/Module/CMS/CMS_Srno_39859.html): 복부 초음파, 갑상선 초음파. 원장이 직접 검사하고 당일 결과 설명
+- [동맥경화검사](https://kimjooin.com/Module/CMS/CMS_Srno_39860.html): PWV·ABI 측정, 약 5분
+- [서면 내과 안내](https://kimjooin.com/blog/busan-seomyeon-naegwa-eodi-galkka-4gaji-chekreuriseuteu.html): 진료시간, 원내 검사, 초음파, 영양수액
+
+## 건강 정보 글
+
+- [부산 서면 호흡기내과](https://kimjooin.com/blog/busan-seomyeon-hohupgi-naegwa-gimjuinnaegwa.html)
+- [부산 알레르기내과](https://kimjooin.com/blog/busan-allereugi-naegwa-geomsa-seomyeon.html)
+- [기침이 3주 이상 계속될 때](https://kimjooin.com/blog/busan-mansungichim-3ju-isang-wonin-gaideu.html)
+- [부산 폐기능검사 어디서 받나](https://kimjooin.com/blog/busan-paegineung-geomsa-eodieseo-gaideu.html)
+- [부산 서면 내과 피검사](https://kimjooin.com/blog/busan-seomyeon-naegwa-piggeomsa-johungot.html)
+- [부산 서면 직장인 건강검진](https://kimjooin.com/blog/busan-seomyeon-jikjangin-geongang-geomjin.html)
+- [전체 글 목록](https://kimjooin.com/blog/posts.html)
+
+## English
+
+- [English home](https://kimjooin.com/en.html): Kim Joo-in Internal Medicine Clinic, 8F Cheongseok Building, 64 Seomyeon-ro, Busanjin-gu, Busan. 5 minutes on foot from Seomyeon Station Exit 7. Phone 051-802-7550. Weekdays 09:15–18:15 (lunch 12:50–13:50), Saturday 09:15–14:00, closed Sundays and public holidays.
