@@ -370,15 +370,121 @@
 
   <section class="tp-section tp-soft">
     <div class="tp-inner">
-      <p class="tp-kicker reveal">내 증상은 어떤가요</p>
-      <h2 class="tp-h2 reveal">지금 증상별로<br>할 일을 정리했습니다</h2>
-      <div class="tp-exams">
-        <div class="tp-exam reveal"><div class="tp-exam-name">구토·설사는 있지만 물을 마실 수 있을 때</div><div class="tp-exam-why">→ 집에서 수분 보충, 2~3일 지켜보기</div></div>
-        <div class="tp-exam reveal"><div class="tp-exam-name">물만 마셔도 토할 때</div><div class="tp-exam-why">→ 내과 진료 (수액)</div></div>
-        <div class="tp-exam reveal"><div class="tp-exam-name">소변이 줄고 일어설 때 어지러울 때</div><div class="tp-exam-why">→ 오늘 내과 진료 (탈수)</div></div>
-        <div class="tp-exam reveal"><div class="tp-exam-name">피 섞인 설사나 38도 이상의 고열</div><div class="tp-exam-why">→ 내과 진료 (다른 원인 확인)</div></div>
-        <div class="tp-exam reveal"><div class="tp-exam-name">배 오른쪽 아래가 점점 심하게 아플 때</div><div class="tp-exam-why">→ 응급실</div></div>
-        <div class="tp-exam reveal"><div class="tp-exam-name">정신이 흐리거나 쓰러질 것 같을 때</div><div class="tp-exam-why">→ 119</div></div>
+      <p class="tp-kicker reveal">증상 체크리스트</p>
+      <h2 class="tp-h2 reveal">내 증상을 체크해 보세요</h2>
+      <p class="tp-p reveal">해당하는 증상을 누를 때마다 게이지가 움직입니다. 지금 어디로 가면 좋을지 바로 알려 드립니다.</p>
+      <div class="reveal">
+<style>
+#symptom-check{border:1.5px solid #e8edd8;border-radius:18px;background:#fff;padding:22px 20px;margin:22px 0 10px;box-shadow:0 4px 18px rgba(0,0,0,0.06);}
+#symptom-check *{font-family:-apple-system,'Hiragino Sans','Noto Sans CJK JP','Malgun Gothic',sans-serif !important;}
+.sc-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px;}
+.sc-title{font-size:15px;font-weight:800;color:#5a7a1e;}
+.sc-count{font-size:14px;font-weight:700;color:#64748b;white-space:nowrap;}
+.sc-gauge{height:14px;border-radius:7px;background:#eef1f4;overflow:hidden;}
+.sc-fill{height:100%;width:0;border-radius:7px;background:#83a731;transition:width .35s ease,background .35s ease;}
+.sc-scale{display:flex;justify-content:space-between;font-size:12.5px;color:#8b95a1;margin:6px 2px 16px;font-weight:600;}
+.sc-group{font-size:13.5px;font-weight:800;color:#4b5563;margin:14px 0 8px;}
+.sc-items{display:flex;flex-wrap:wrap;gap:8px;}
+.sc-item{background:#fff;border:1.5px solid #dbe2ea;border-radius:22px;padding:10px 14px;font-size:15px;font-weight:600;color:#1f2937;cursor:pointer;line-height:1.35;text-align:left;transition:all .15s ease;}
+.sc-item::before{content:"○ ";color:#9ca3af;}
+.sc-item[aria-pressed="true"]{background:#f4f9e8;border-color:#83a731;color:#3f5a12;}
+.sc-item[aria-pressed="true"]::before{content:"✓ ";color:#5a7a1e;font-weight:800;}
+.sc-item.sc-r[aria-pressed="true"]{background:#fff1ec;border-color:#c2410c;color:#9a3412;}
+.sc-item.sc-r[aria-pressed="true"]::before{color:#c2410c;}
+.sc-result{margin-top:18px;border-radius:14px;padding:16px 16px 12px;background:#f8fafc;}
+.sc-result[hidden]{display:none;}
+.sc-badge{display:inline-block;font-size:13.5px;font-weight:800;color:#fff;padding:5px 14px;border-radius:16px;margin-bottom:8px;}
+.sc-rtitle{font-size:19px;font-weight:800;color:#1a2e44;margin:0 0 6px;line-height:1.4;}
+.sc-rtext{font-size:15px;color:#374151;line-height:1.7;margin:0 0 12px;}
+.sc-today{font-size:14.5px;font-weight:700;color:#3f5a12;background:#f4f9e8;border-radius:10px;padding:9px 12px;margin:0 0 12px;}
+.sc-cta{display:flex;flex-wrap:wrap;gap:8px;}
+.sc-cta a{flex:1;min-width:160px;text-align:center;font-size:16px;font-weight:800;padding:12px 14px;border-radius:12px;text-decoration:none !important;}
+.sc-call{background:#83a731;color:#fff !important;}
+.sc-map{background:#fff;border:1.5px solid #83a731;color:#5a7a1e !important;}
+.sc-119{background:#c2410c;color:#fff !important;}
+.sc-soft{font-size:14px;color:#64748b;margin:0;}
+.sc-soft a{color:#5a7a1e;font-weight:700;}
+.sc-foot{font-size:12.5px;color:#8b95a1;margin:12px 0 0;line-height:1.6;}
+.sc-reset{background:none;border:none;color:#83a731;font-size:14px;font-weight:700;cursor:pointer;padding:6px 0;margin-top:6px;}
+</style>
+<div id="symptom-check" role="group" aria-label="증상 체크리스트">
+  <div class="sc-top"><span class="sc-title">해당하는 증상을 모두 눌러 보세요</span><span class="sc-count">체크 0개</span></div>
+  <div class="sc-gauge"><div class="sc-fill"></div></div>
+  <div class="sc-scale"><span>집에서</span><span>오늘 진료</span><span>응급</span></div>
+    <p class="sc-group">가벼운 증상</p>
+    <div class="sc-items">
+      <button type="button" class="sc-item sc-g" data-l="g" aria-pressed="false">하루 몇 번 토하거나 설사하지만 물은 마실 수 있어요</button>
+      <button type="button" class="sc-item sc-g" data-l="g" aria-pressed="false">배가 살살 아프고 메스꺼워요</button>
+      <button type="button" class="sc-item sc-g" data-l="g" aria-pressed="false">으슬으슬 춥고 몸이 쑤셔요</button>
+    </div>
+    <p class="sc-group">오늘 진료가 필요한 신호</p>
+    <div class="sc-items">
+      <button type="button" class="sc-item sc-a" data-l="a" aria-pressed="false">물만 마셔도 토해요</button>
+      <button type="button" class="sc-item sc-a" data-l="a" aria-pressed="false">소변이 눈에 띄게 줄었어요</button>
+      <button type="button" class="sc-item sc-a" data-l="a" aria-pressed="false">일어설 때 어지러워요</button>
+      <button type="button" class="sc-item sc-a" data-l="a" aria-pressed="false">설사에 피가 섞였어요</button>
+      <button type="button" class="sc-item sc-a" data-l="a" aria-pressed="false">38도 이상 열이 나요</button>
+      <button type="button" class="sc-item sc-a" data-l="a" aria-pressed="false">하루가 지나도 나아지지 않아요</button>
+    </div>
+    <p class="sc-group">응급 신호</p>
+    <div class="sc-items">
+      <button type="button" class="sc-item sc-r" data-l="r" aria-pressed="false">배 오른쪽 아래가 점점 더 아파요</button>
+      <button type="button" class="sc-item sc-r" data-l="r" aria-pressed="false">정신이 흐리거나 쓰러질 것 같아요</button>
+    </div>
+  <div class="sc-result" id="sc-g" hidden>
+    <span class="sc-badge" style="background:#83a731">1단계 · 집에서 지켜보기</span>
+    <p class="sc-rtitle">집에서 수분을 채우며 지켜보세요</p>
+    <p class="sc-rtext">물이나 이온음료를 조금씩 자주 마시고 푹 쉬세요. 대부분 2~3일이면 좋아집니다. 증상이 늘어나면 다시 체크해 보세요.</p>
+    <p class="sc-soft">그래도 걱정되면 <a href="tel:051-802-7550">전화로 문의</a>하시거나 예약 없이 들러 주세요.</p>
+  </div>
+  <div class="sc-result" id="sc-a" hidden>
+    <span class="sc-badge" style="background:#e8a317">2단계 · 오늘 진료 권장</span>
+    <p class="sc-rtitle">오늘 내과 진료를 권합니다</p>
+    <p class="sc-rtext">탈수가 시작됐거나 다른 원인을 확인해야 할 수 있습니다. 원장이 먼저 상태를 보고 필요하면 수액실에서 수액을 맞을 수 있습니다. 예약 없이 오셔도 됩니다.</p>
+    <p class="sc-today">🕐 평일 오전 9시 15분 ~ 오후 6시 15분 · 토요일 오후 2시까지</p><div class="sc-cta"><a class="sc-call" href="tel:051-802-7550">☎ 051-802-7550 전화</a><a class="sc-map" href="https://naver.me/FG72nreF" target="_blank" rel="noopener noreferrer">📍 네이버 지도 길찾기</a></div>
+  </div>
+  <div class="sc-result" id="sc-r" hidden>
+    <span class="sc-badge" style="background:#c2410c">3단계 · 지금 바로 응급</span>
+    <p class="sc-rtitle">지금 바로 응급실로 가거나 119에 연락하세요</p>
+    <p class="sc-rtext">충수염이나 심한 탈수일 수 있습니다. 병원을 고르지 말고 바로 응급 진료를 받으세요.</p>
+    <div class="sc-cta"><a class="sc-119" href="tel:119">☎ 119 바로 전화</a></div>
+  </div>
+  <button type="button" class="sc-reset">↺ 다시 체크하기</button>
+  <p class="sc-foot">진단이 아니라 어디로 가면 좋을지 알려 드리는 안내입니다. 걱정되면 언제든 전화로 문의하세요.</p>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('symptom-check'); if(!root)return;
+  var items=root.querySelectorAll('.sc-item'), fill=root.querySelector('.sc-fill'), cnt=root.querySelector('.sc-count');
+  var res={g:root.querySelector('#sc-g'),a:root.querySelector('#sc-a'),r:root.querySelector('#sc-r')};
+  var W={none:'0%',g:'34%',a:'67%',r:'100%'}, C={none:'#83a731',g:'#83a731',a:'#e8a317',r:'#c2410c'}, last='none';
+  function today(){
+    var k=new Date(Date.now()+9*3600*1000), d=k.getUTCDay(), m=k.getUTCHours()*60+k.getUTCMinutes();
+    var open=555, close=(d===6?840:1095);
+    if(d===0) return '오늘은 일요일 휴진입니다 · 월요일 오전 9시 15분부터 진료합니다';
+    if(m<open) return '오늘 오전 9시 15분부터 진료합니다 · 예약 없이 오셔도 됩니다';
+    if(m>=close) return d===6?'오늘 진료는 끝났습니다 · 월요일 오전 9시 15분부터 진료합니다':'오늘 진료는 끝났습니다 · 내일 오전 9시 15분부터 진료합니다';
+    if(d!==6&&m>=770&&m<830) return '지금은 점심시간입니다 · 오후 1시 50분부터 다시 진료합니다';
+    return d===6?'지금 진료 중 · 오늘은 오후 2시까지 (점심시간 없음)':'지금 진료 중 · 오늘은 오후 6시 15분까지 (점심 12:50~13:50)';
+  }
+  var td=root.querySelector('.sc-today');
+  function update(){
+    var n=0, lv='none';
+    items.forEach(function(b){ if(b.getAttribute('aria-pressed')==='true'){ n++; var l=b.getAttribute('data-l');
+      if(l==='r'||(l==='a'&&lv!=='r')||(l==='g'&&lv==='none')) lv=l; } });
+    cnt.textContent='체크 '+n+'개';
+    fill.style.width=W[lv]; fill.style.background=C[lv];
+    Object.keys(res).forEach(function(k){ res[k].hidden=(k!==lv); });
+    if(lv==='a'&&td) td.textContent='🕐 '+today();
+    if(lv!==last){ last=lv; if(lv!=='none'&&typeof gtag==='function'){try{gtag('event','symptom_check',{'result':lv});}catch(e){}} }
+  }
+  root.addEventListener('click',function(e){
+    var b=e.target.closest('.sc-item');
+    if(b){ b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')==='true'?'false':'true'); update(); return; }
+    if(e.target.closest('.sc-reset')){ items.forEach(function(x){x.setAttribute('aria-pressed','false');}); update(); }
+  });
+})();
+</script>
       </div>
     </div>
   </section>
