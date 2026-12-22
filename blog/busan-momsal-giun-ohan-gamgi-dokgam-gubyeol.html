@@ -458,12 +458,19 @@
   var items=root.querySelectorAll('.sc-item'), fill=root.querySelector('.sc-fill'), cnt=root.querySelector('.sc-count');
   var res={g:root.querySelector('#sc-g'),a:root.querySelector('#sc-a'),r:root.querySelector('#sc-r')};
   var W={none:'0%',g:'34%',a:'67%',r:'100%'}, C={none:'#83a731',g:'#83a731',a:'#e8a317',r:'#c2410c'}, last='none';
-  function today(){
-    var k=new Date(Date.now()+9*3600*1000), d=k.getUTCDay(), m=k.getUTCHours()*60+k.getUTCMinutes();
+  // 공휴일 (월력요항 기준, 2027-02까지 확인). After LIVE_UNTIL the line shows plain hours, not live status.
+  var HOLI=['2026-12-25','2027-01-01','2027-02-06','2027-02-07','2027-02-08','2027-02-09'], LIVE_UNTIL='2027-02-28';
+  var PLAIN='평일 오전 9시 15분 ~ 오후 6시 15분 · 토요일 오후 2시까지 · 일요일·공휴일 휴진';
+  function today(now){
+    var k=new Date((now||Date.now())+9*3600*1000), d=k.getUTCDay(), m=k.getUTCHours()*60+k.getUTCMinutes();
+    var ymd=k.toISOString().slice(0,10);
+    if(ymd>LIVE_UNTIL) return PLAIN;
+    var NEXT='다음 진료일 오전 9시 15분부터 진료합니다';
+    if(HOLI.indexOf(ymd)>=0) return '오늘은 공휴일 휴진입니다 · '+NEXT;
+    if(d===0) return '오늘은 일요일 휴진입니다 · '+NEXT;
     var open=555, close=(d===6?840:1095);
-    if(d===0) return '오늘은 일요일 휴진입니다 · 월요일 오전 9시 15분부터 진료합니다';
     if(m<open) return '오늘 오전 9시 15분부터 진료합니다 · 예약 없이 오셔도 됩니다';
-    if(m>=close) return d===6?'오늘 진료는 끝났습니다 · 월요일 오전 9시 15분부터 진료합니다':'오늘 진료는 끝났습니다 · 내일 오전 9시 15분부터 진료합니다';
+    if(m>=close) return '오늘 진료는 끝났습니다 · '+NEXT;
     if(d!==6&&m>=770&&m<830) return '지금은 점심시간입니다 · 오후 1시 50분부터 다시 진료합니다';
     return d===6?'지금 진료 중 · 오늘은 오후 2시까지 (점심시간 없음)':'지금 진료 중 · 오늘은 오후 6시 15분까지 (점심 12:50~13:50)';
   }
