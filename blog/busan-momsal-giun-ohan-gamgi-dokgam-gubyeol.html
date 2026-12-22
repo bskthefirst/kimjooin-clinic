@@ -268,6 +268,8 @@
 .sc-call{background:#83a731;color:#fff !important;}
 .sc-map{background:#fff;border:1.5px solid #83a731;color:#5a7a1e !important;}
 .sc-119{background:#c2410c;color:#fff !important;}
+.sc-closed{font-size:14px;color:#9a3412;background:#fff7ed;border-radius:10px;padding:9px 12px;margin:-4px 0 12px;line-height:1.6;}
+.sc-closed[hidden]{display:none;}
 .sc-soft{font-size:14px;color:#64748b;margin:0;}
 .sc-soft a{color:#5a7a1e;font-weight:700;}
 .sc-foot{font-size:12.5px;color:#8b95a1;margin:14px 0 0;line-height:1.6;}
@@ -301,9 +303,9 @@
     <p class="sc-q">혹시 이런 증상도 있나요?</p>
     <div class="sc-opts">
       <button type="button" class="sc-opt sc-n" data-l="n">해당 없어요</button>
-      <button type="button" class="sc-opt sc-r" data-l="r">숨쉬기가 매우 힘들어요</button>
-      <button type="button" class="sc-opt sc-r" data-l="r">입술이 파래요</button>
-      <button type="button" class="sc-opt sc-r" data-l="r">정신이 흐려져요</button>
+      <button type="button" class="sc-opt sc-u" data-l="u">기침할 때 가슴이 아프거나 조금만 움직여도 숨이 차요</button>
+      <button type="button" class="sc-opt sc-u" data-l="u">해열제를 먹어도 열이 39도 아래로 안 떨어져요</button>
+      <button type="button" class="sc-opt sc-r" data-l="r">숨이 너무 차서 말하기 힘들거나 입술이 파래요</button>
     </div>
     <button type="button" class="sc-back">← 이전 질문</button>
   </div>
@@ -321,10 +323,17 @@
     <p class="sc-today">🕐 평일 오전 9시 15분 ~ 오후 6시 15분 · 토요일 오후 2시까지</p><div class="sc-cta"><a class="sc-call" href="tel:051-802-7550">☎ 051-802-7550 전화하기</a><a class="sc-map" href="https://naver.me/FG72nreF" target="_blank" rel="noopener noreferrer">📍 네이버 지도 길찾기</a></div>
     <button type="button" class="sc-reset">↺ 다시 해 보기</button>
   </div>
+  <div class="sc-result" id="sc-u" hidden>
+    <span class="sc-badge" style="background:#d9480f">결과 · 지금 바로 진료</span>
+    <p class="sc-rtitle">미루지 말고 지금 바로 진료를 받으세요</p>
+    <p class="sc-rtext">독감이 폐렴으로 번졌는지 확인해야 합니다. 원내에서 독감·코로나 신속항원검사와 흉부 X선으로 바로 확인하고 필요하면 큰 병원으로 연결해 드립니다. 예약 없이 오셔도 됩니다.</p>
+    <p class="sc-today">🕐 평일 오전 9시 15분 ~ 오후 6시 15분 · 토요일 오후 2시까지</p><p class="sc-closed" hidden>지금은 진료 시간이 아닙니다. 기다리기 어려울 만큼 아프다면 가까운 응급실로 가세요. 참을 만하면 다음 진료일 아침에 바로 오세요.</p><div class="sc-cta"><a class="sc-call" href="tel:051-802-7550">☎ 051-802-7550 전화하기</a><a class="sc-map" href="https://naver.me/FG72nreF" target="_blank" rel="noopener noreferrer">📍 네이버 지도 길찾기</a></div>
+    <button type="button" class="sc-reset">↺ 다시 해 보기</button>
+  </div>
   <div class="sc-result" id="sc-r" hidden>
-    <span class="sc-badge" style="background:#c2410c">결과 · 지금 바로 응급</span>
+    <span class="sc-badge" style="background:#b91c1c">결과 · 응급 신호</span>
     <p class="sc-rtitle">지금 바로 119에 연락하세요</p>
-    <p class="sc-rtext">숨이 많이 차거나 입술이 파래지는 것은 응급 신호입니다. 병원을 고르지 말고 바로 119에 연락하세요.</p>
+    <p class="sc-rtext">말하기 힘들 만큼 숨이 차거나 입술이 파래지는 것은 몸에 산소가 부족하다는 응급 신호입니다. 바로 119에 연락하세요.</p>
     <div class="sc-cta"><a class="sc-119" href="tel:119">☎ 119 바로 전화</a></div>
     <button type="button" class="sc-reset">↺ 다시 해 보기</button>
   </div>
@@ -334,11 +343,17 @@
 (function(){
   var root=document.getElementById('symptom-check'); if(!root)return;
   var screens=root.querySelectorAll('.sc-screen'), steps=root.querySelectorAll('.sc-step');
-  var res={g:root.querySelector('#sc-g'),a:root.querySelector('#sc-a'),r:root.querySelector('#sc-r')};
+  var res={g:root.querySelector('#sc-g'),a:root.querySelector('#sc-a'),u:root.querySelector('#sc-u'),r:root.querySelector('#sc-r')};
   var picks=[], cur=0;
   // 공휴일 (월력요항 기준, 2027-02까지 확인). After LIVE_UNTIL the line shows plain hours, not live status.
   var HOLI=['2026-12-25','2027-01-01','2027-02-06','2027-02-07','2027-02-08','2027-02-09'], LIVE_UNTIL='2027-02-28';
   var PLAIN='평일 오전 9시 15분 ~ 오후 6시 15분 · 토요일 오후 2시까지 · 일요일·공휴일 휴진';
+  function isOpen(now){
+    var k=new Date((now||Date.now())+9*3600*1000), d=k.getUTCDay(), m=k.getUTCHours()*60+k.getUTCMinutes();
+    if(HOLI.indexOf(k.toISOString().slice(0,10))>=0||d===0) return false;
+    if(m<555||m>=(d===6?840:1095)) return false;
+    return true;
+  }
   function today(now){
     var k=new Date((now||Date.now())+9*3600*1000), d=k.getUTCDay(), m=k.getUTCHours()*60+k.getUTCMinutes();
     var ymd=k.toISOString().slice(0,10);
@@ -355,17 +370,18 @@
   function show(i){
     cur=i;
     screens.forEach(function(s,j){ s.hidden=(j!==i); });
-    Object.keys(res).forEach(function(k){ res[k].hidden=true; });
+    Object.keys(res).forEach(function(k){ if(res[k]) res[k].hidden=true; });
     steps.forEach(function(s,j){ s.classList.toggle('on', j<=i); });
     keep();
   }
   function keep(){ var t=root.getBoundingClientRect().top; if(t<0||t>window.innerHeight*0.5){ root.scrollIntoView({behavior:'smooth',block:'start'}); } }
   function finish(){
-    var lv = picks.indexOf('r')>=0 ? 'r' : (picks.indexOf('a')>=0 ? 'a' : 'g');
+    var lv = ['r','u','a'].filter(function(x){ return picks.indexOf(x)>=0 && res[x]; })[0] || 'g';
     screens.forEach(function(s){ s.hidden=true; });
     steps.forEach(function(s){ s.classList.add('on'); });
-    Object.keys(res).forEach(function(k){ res[k].hidden=(k!==lv); });
-    if(lv==='a'){ var td=res.a.querySelector('.sc-today'); if(td) td.textContent='🕐 '+today(); }
+    Object.keys(res).forEach(function(k){ if(res[k]) res[k].hidden=(k!==lv); });
+    if(lv==='a'||lv==='u'){ var td=res[lv].querySelector('.sc-today'); if(td) td.textContent='🕐 '+today(); }
+    if(lv==='u'){ var cl=res.u.querySelector('.sc-closed'); if(cl) cl.hidden=isOpen(); }
     if(typeof gtag==='function'){try{gtag('event','symptom_check',{'result':lv});}catch(e){}}
     keep();
   }
@@ -424,7 +440,7 @@
           <li>숨이 차거나 가슴이 아플 때</li>
           <li>65세 이상이거나 천식·COPD·당뇨·심장병이 있을 때</li>
         </ul>
-        <p>입술이 파래지거나 숨쉬기가 매우 힘들면 바로 119에 연락하세요.</p>
+        <p>말하기 힘들 만큼 숨이 차거나 입술이 파래지면 바로 119에 연락하세요.</p>
       </div>
     </div>
   </section>
