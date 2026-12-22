@@ -257,10 +257,6 @@
 .sc-opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;text-align:left;background:#fff;border:1.5px solid #dbe6c4;border-radius:12px;padding:14px 16px;font-size:16px;font-weight:600;color:#1f2937;cursor:pointer;line-height:1.45;transition:all .15s ease;}
 .sc-opt:hover{border-color:#83a731;background:#f4f9e8;}
 .sc-opt::after{content:"›";flex:none;color:#83a731;font-weight:800;font-size:22px;line-height:1;}
-.sc-opt.sc-r{border-color:#f3d3c6;}
-.sc-opt.sc-r:hover{border-color:#c2410c;background:#fff1ec;}
-.sc-opt.sc-r::after{color:#c2410c;}
-.sc-none{display:block;width:100%;min-height:48px;margin-top:10px;background:#f8fafc;border:1.5px dashed #cbd5e1;border-radius:12px;padding:13px 16px;font-size:15.5px;font-weight:700;color:#475569;cursor:pointer;}
 .sc-back{background:none;border:none;color:#83a731;font-size:15px;font-weight:700;cursor:pointer;padding:12px 4px 4px;min-height:44px;}
 .sc-result{border-radius:14px;padding:4px 2px 4px;}
 .sc-badge{display:inline-block;font-size:13.5px;font-weight:800;color:#fff;padding:5px 14px;border-radius:16px;margin:6px 0 10px;}
@@ -293,29 +289,28 @@
     <p class="sc-stage">2단계</p>
     <p class="sc-q">이 중 해당하는 것이 있나요?</p>
     <div class="sc-opts">
+      <button type="button" class="sc-opt sc-n" data-l="n">해당 없어요</button>
       <button type="button" class="sc-opt sc-a" data-l="a">물만 마셔도 토해요</button>
       <button type="button" class="sc-opt sc-a" data-l="a">소변이 줄고 일어설 때 어지러워요</button>
-      <button type="button" class="sc-opt sc-a" data-l="a">설사에 피가 섞이거나 38도 넘게 열이 나요</button>
-      <button type="button" class="sc-opt sc-a" data-l="a">하루가 지나도 나아지지 않아요</button>
+      <button type="button" class="sc-opt sc-a" data-l="a">피 섞인 설사나 38도 넘는 열이 있어요</button>
     </div>
-    <button type="button" class="sc-none" data-l="n">해당 없어요</button>
     <button type="button" class="sc-back">← 이전 질문</button>
   </div>
   <div class="sc-screen" hidden>
     <p class="sc-stage">3단계 · 마지막</p>
     <p class="sc-q">혹시 이런 증상도 있나요?</p>
     <div class="sc-opts">
+      <button type="button" class="sc-opt sc-n" data-l="n">해당 없어요</button>
       <button type="button" class="sc-opt sc-r" data-l="r">배 오른쪽 아래가 점점 더 아파요</button>
       <button type="button" class="sc-opt sc-r" data-l="r">피를 토했어요</button>
       <button type="button" class="sc-opt sc-r" data-l="r">정신이 흐리거나 쓰러질 것 같아요</button>
     </div>
-    <button type="button" class="sc-none" data-l="n">해당 없어요</button>
     <button type="button" class="sc-back">← 이전 질문</button>
   </div>
   <div class="sc-result" id="sc-g" hidden>
     <span class="sc-badge" style="background:#83a731">결과 · 집에서 지켜보기</span>
     <p class="sc-rtitle">집에서 수분을 채우며 지켜보세요</p>
-    <p class="sc-rtext">물이나 이온음료를 조금씩 자주 마시고 푹 쉬세요. 대부분 2~3일이면 좋아집니다. 65세 이상이거나 만성질환이 있다면 일찍 진료를 받는 것이 좋습니다.</p>
+    <p class="sc-rtext">물이나 이온음료를 조금씩 자주 마시고 푹 쉬세요. 대부분 2~3일이면 좋아집니다. 하루가 지나도 나아지지 않거나 65세 이상·만성질환이 있다면 진료를 받으세요.</p>
     <p class="sc-soft">그래도 걱정되면 <a href="tel:051-802-7550">전화로 문의</a>하시거나 예약 없이 들러 주세요.</p>
     <button type="button" class="sc-reset">↺ 다시 해 보기</button>
   </div>
