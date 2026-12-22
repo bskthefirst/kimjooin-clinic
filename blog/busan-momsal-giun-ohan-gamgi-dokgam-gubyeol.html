@@ -238,116 +238,148 @@
     </figure>
   </div>
 
-  <section class="tp-section">
+  <section class="tp-section tp-soft">
     <div class="tp-inner">
-      <p class="tp-kicker reveal">30초 자가 체크</p>
-      <h2 class="tp-h2 reveal">지금 증상,<br>병원에 가야 할까요?</h2>
+      <p class="tp-kicker reveal">30초 자가 체크 · 3단계</p>
+      <h2 class="tp-h2 reveal">지금 상태,<br>병원에 가야 할까요?</h2>
+      <p class="tp-p reveal">세 가지 질문에 하나씩 답해 보세요. 지금 어디로 가면 좋을지 바로 알려 드립니다.</p>
       <div class="reveal">
 <style>
-#symptom-router{border:1.5px solid #e8edd8;border-radius:18px;background:linear-gradient(135deg,#f8faf2 0%,#ffffff 100%);padding:24px 22px;margin:26px 0 30px;box-shadow:0 4px 18px rgba(0,0,0,0.06);}
-#symptom-router *{font-family:-apple-system,'Hiragino Sans','Noto Sans CJK JP','Malgun Gothic',sans-serif !important;}
-.sr-head{font-size:15px;font-weight:800;color:#5a7a1e;letter-spacing:0.2px;margin-bottom:4px;}
-.sr-prompt{font-size:19px;font-weight:800;color:#1a2e44;margin:6px 0 16px;line-height:1.4;}
-.sr-opts{display:flex;flex-direction:column;gap:10px;}
-.sr-opt{text-align:left;background:#fff;border:1.5px solid #dbe6c4;border-radius:12px;padding:15px 18px;font-size:16px;font-weight:600;color:#1f2937;cursor:pointer;transition:all .15s ease;line-height:1.45;}
-.sr-opt:hover{border-color:#83a731;background:#f4f9e8;transform:translateY(-1px);box-shadow:0 3px 10px rgba(131,167,49,.18);}
-.sr-opt::after{content:"›";float:right;color:#83a731;font-weight:800;font-size:20px;line-height:1.2;}
-.sr-result[hidden],.sr-screen[hidden]{display:none;}
-.sr-verdict{display:inline-block;background:#83a731;color:#fff;font-size:14px;font-weight:800;padding:6px 16px;border-radius:20px;margin-bottom:12px;}
-.sr-verdict.alt{background:#6b7280;}
-.sr-verdict.warn{background:#c2410c;}
-.sr-vtitle{font-size:21px;font-weight:800;color:#1a2e44;margin:0 0 8px;line-height:1.4;}
-.sr-vtext{font-size:15.5px;color:#374151;line-height:1.75;margin:0 0 16px;}
-.sr-cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;}
-.sr-call{flex:1;min-width:180px;text-align:center;background:#83a731;color:#fff !important;font-size:17px;font-weight:800;padding:14px 18px;border-radius:12px;text-decoration:none !important;box-shadow:0 4px 12px rgba(131,167,49,.35);}
-.sr-call:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(131,167,49,.45);}
-.sr-map{flex:1;min-width:180px;text-align:center;background:#fff;border:1.5px solid #83a731;color:#5a7a1e !important;font-size:15px;font-weight:700;padding:14px 18px;border-radius:12px;text-decoration:none !important;}
-.sr-note{font-size:13px;color:#64748b;margin:0 0 14px;line-height:1.6;}
-.sr-restart{background:none;border:none;color:#83a731;font-size:14px;font-weight:700;cursor:pointer;padding:6px 0;}
-.sr-restart:hover{text-decoration:underline;}
-@media (max-width:640px){#symptom-router{padding:20px 16px;}.sr-prompt{font-size:17px;}.sr-opt{font-size:15px;padding:14px 15px;}.sr-vtitle{font-size:19px;}}
+#symptom-check{scroll-margin-top:72px;border:1.5px solid #e8edd8;border-radius:18px;background:#fff;padding:22px 18px 16px;margin:22px 0 10px;box-shadow:0 4px 18px rgba(0,0,0,0.06);}
+#symptom-check *{font-family:-apple-system,'Hiragino Sans','Noto Sans CJK JP','Malgun Gothic',sans-serif !important;word-break:keep-all;overflow-wrap:break-word;}
+.sc-steps{display:flex;gap:6px;margin-bottom:6px;}
+.sc-step{flex:1;height:8px;border-radius:4px;background:#eef1f4;transition:background .3s ease;}
+.sc-step.on{background:#83a731;}
+.sc-stage{font-size:13.5px;font-weight:800;color:#5a7a1e;margin:10px 0 4px;}
+.sc-q{font-size:19px;font-weight:800;color:#1a2e44;margin:0 0 14px;line-height:1.4;}
+.sc-screen[hidden],.sc-result[hidden]{display:none;}
+.sc-opts{display:flex;flex-direction:column;gap:10px;}
+.sc-opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;text-align:left;background:#fff;border:1.5px solid #dbe6c4;border-radius:12px;padding:14px 16px;font-size:16px;font-weight:600;color:#1f2937;cursor:pointer;line-height:1.45;transition:all .15s ease;}
+.sc-opt:hover{border-color:#83a731;background:#f4f9e8;}
+.sc-opt::after{content:"›";flex:none;color:#83a731;font-weight:800;font-size:22px;line-height:1;}
+.sc-opt.sc-r{border-color:#f3d3c6;}
+.sc-opt.sc-r:hover{border-color:#c2410c;background:#fff1ec;}
+.sc-opt.sc-r::after{color:#c2410c;}
+.sc-none{display:block;width:100%;min-height:48px;margin-top:10px;background:#f8fafc;border:1.5px dashed #cbd5e1;border-radius:12px;padding:13px 16px;font-size:15.5px;font-weight:700;color:#475569;cursor:pointer;}
+.sc-back{background:none;border:none;color:#83a731;font-size:15px;font-weight:700;cursor:pointer;padding:12px 4px 4px;min-height:44px;}
+.sc-result{border-radius:14px;padding:4px 2px 4px;}
+.sc-badge{display:inline-block;font-size:13.5px;font-weight:800;color:#fff;padding:5px 14px;border-radius:16px;margin:6px 0 10px;}
+.sc-rtitle{font-size:20px;font-weight:800;color:#1a2e44;margin:0 0 6px;line-height:1.4;}
+.sc-rtext{font-size:15px;color:#374151;line-height:1.7;margin:0 0 12px;}
+.sc-today{font-size:14.5px;font-weight:700;color:#3f5a12;background:#f4f9e8;border-radius:10px;padding:9px 12px;margin:0 0 12px;line-height:1.5;}
+.sc-cta{display:flex;flex-direction:column;gap:8px;}
+.sc-cta a{display:block;text-align:center;font-size:17px;font-weight:800;padding:14px 12px;border-radius:12px;text-decoration:none !important;white-space:nowrap;}
+.sc-call{background:#83a731;color:#fff !important;}
+.sc-map{background:#fff;border:1.5px solid #83a731;color:#5a7a1e !important;}
+.sc-119{background:#c2410c;color:#fff !important;}
+.sc-soft{font-size:14px;color:#64748b;margin:0;}
+.sc-soft a{color:#5a7a1e;font-weight:700;}
+.sc-foot{font-size:12.5px;color:#8b95a1;margin:14px 0 0;line-height:1.6;}
+.sc-reset{background:none;border:none;color:#83a731;font-size:15px;font-weight:700;cursor:pointer;padding:12px 4px 4px;min-height:44px;}
 </style>
-<div id="symptom-router" role="group" aria-label="증상별 진료과 자가 체크">
-  <div class="sr-screen" id="sr-start">
-    <div class="sr-head">🩺 30초 자가 체크</div>
-    <p class="sr-prompt">지금 가장 가까운 상태는?</p>
-    <div class="sr-opts">
-      <button class="sr-opt" data-go="r-cold">으슬으슬하고 콧물·목 아픔이 있지만 열은 없어요</button>
-      <button class="sr-opt" data-go="r-flu">갑자기 38도 넘는 열과 심한 몸살이 왔어요</button>
-      <button class="sr-opt" data-go="r-eat">몸살 때문에 며칠째 못 먹고 기운이 없어요</button>
-      <button class="sr-opt" data-go="r-cough">열이 3일 넘게 가고 기침·누런 가래가 심해요</button>
-      <button class="sr-opt" data-go="r-gi">오한과 함께 토하거나 설사해요</button>
-      <button class="sr-opt" data-go="r-emer">숨쉬기 힘들고 입술이 파래요</button>
+<div id="symptom-check" role="group" aria-label="증상 체크">
+  <div class="sc-steps"><span class="sc-step on"></span><span class="sc-step"></span><span class="sc-step"></span></div>
+  <div class="sc-screen">
+    <p class="sc-stage">1단계</p>
+    <p class="sc-q">지금 가장 힘든 증상은?</p>
+    <div class="sc-opts">
+      <button type="button" class="sc-opt sc-g" data-l="g">몸이 으슬으슬 추워요</button>
+      <button type="button" class="sc-opt sc-g" data-l="g">온몸이 쑤시고 기운이 없어요</button>
+      <button type="button" class="sc-opt sc-g" data-l="g">콧물·목 아픔이 있어요</button>
+      <button type="button" class="sc-opt sc-g" data-l="g">머리가 아파요</button>
     </div>
   </div>
-
-  <div class="sr-screen" id="r-cold" hidden>
-    <div class="sr-verdict alt">집에서 지켜보기</div>
-    <p class="sr-vtitle">감기몸살이라면 쉬는 것이 가장 좋은 치료입니다</p>
-    <p class="sr-vtext">열이 없거나 낮고 콧물·목 아픔이 중심이라면 감기인 경우가 많습니다. 물을 충분히 마시고 푹 쉬세요. 대개 1주일 안에 좋아집니다. <strong>열이 오르거나</strong> 증상이 나빠지면 진료를 받으세요.</p>
-    <div class="sr-cta"><a class="sr-call" href="tel:051-802-7550">☎ 051-802-7550 지금 전화</a><a class="sr-map" href="https://naver.me/FG72nreF" target="_blank" rel="noopener noreferrer">📍 서면역 7번출구 5분</a></div>
-    <p class="sr-note">65세 이상이거나 만성질환이 있다면 일찍 진료를 받는 것이 좋습니다</p>
-    <button class="sr-restart" data-go="sr-start">← 다른 증상 선택</button>
+  <div class="sc-screen" hidden>
+    <p class="sc-stage">2단계</p>
+    <p class="sc-q">이 중 해당하는 것이 있나요?</p>
+    <div class="sc-opts">
+      <button type="button" class="sc-opt sc-a" data-l="a">갑자기 38도 넘게 열이 났어요</button>
+      <button type="button" class="sc-opt sc-a" data-l="a">열이 3일 넘게 가요</button>
+      <button type="button" class="sc-opt sc-a" data-l="a">누런 가래와 기침이 심해져요</button>
+      <button type="button" class="sc-opt sc-a" data-l="a">며칠째 제대로 못 먹었어요</button>
+    </div>
+    <button type="button" class="sc-none" data-l="n">해당 없어요</button>
+    <button type="button" class="sc-back">← 이전 질문</button>
   </div>
-
-  <div class="sr-screen" id="r-flu" hidden>
-    <div class="sr-verdict">→ 내과 (오늘)</div>
-    <p class="sr-vtitle">독감일 수 있습니다. 2일 안에 진료받으세요</p>
-    <p class="sr-vtext">갑작스러운 고열과 오한·두통·근육통은 독감의 특징입니다. 독감 치료약은 <strong>증상 시작 2일 안에</strong> 시작해야 효과가 큽니다. 김주인내과는 <strong>독감·코로나 신속항원검사</strong>를 원내에서 하고 10~15분 안에 결과를 봅니다.</p>
-    <div class="sr-cta"><a class="sr-call" href="tel:051-802-7550">☎ 051-802-7550 지금 전화</a><a class="sr-map" href="https://naver.me/FG72nreF" target="_blank" rel="noopener noreferrer">📍 서면역 7번출구 5분</a></div>
-    <p class="sr-note">예약 없이 진료시간 내 방문 가능 · 부산백병원 14년 교수 출신 원장 진료</p>
-    <button class="sr-restart" data-go="sr-start">← 다른 증상 선택</button>
+  <div class="sc-screen" hidden>
+    <p class="sc-stage">3단계 · 마지막</p>
+    <p class="sc-q">혹시 이런 증상도 있나요?</p>
+    <div class="sc-opts">
+      <button type="button" class="sc-opt sc-r" data-l="r">숨쉬기가 매우 힘들어요</button>
+      <button type="button" class="sc-opt sc-r" data-l="r">입술이 파래요</button>
+      <button type="button" class="sc-opt sc-r" data-l="r">정신이 흐려져요</button>
+    </div>
+    <button type="button" class="sc-none" data-l="n">해당 없어요</button>
+    <button type="button" class="sc-back">← 이전 질문</button>
   </div>
-
-  <div class="sr-screen" id="r-eat" hidden>
-    <div class="sr-verdict">→ 내과 진료</div>
-    <p class="sr-vtitle">먹지 못할 때는 진료 후 수액이 도움이 됩니다</p>
-    <p class="sr-vtext">열이 나면 몸의 수분이 빨리 빠져나갑니다. 며칠째 제대로 먹지 못했다면 진료로 원인을 먼저 확인합니다. 그다음 필요하면 <strong>수액실</strong>에서 수분과 영양을 채울 수 있습니다.</p>
-    <div class="sr-cta"><a class="sr-call" href="tel:051-802-7550">☎ 051-802-7550 지금 전화</a><a class="sr-map" href="https://naver.me/FG72nreF" target="_blank" rel="noopener noreferrer">📍 서면역 7번출구 5분</a></div>
-    <p class="sr-note">예약 없이 진료시간 내 방문 가능 · 원장이 먼저 진료한 뒤 필요하면 수액실에서 수액을 맞습니다</p>
-    <button class="sr-restart" data-go="sr-start">← 다른 증상 선택</button>
+  <div class="sc-result" id="sc-g" hidden>
+    <span class="sc-badge" style="background:#83a731">결과 · 집에서 지켜보기</span>
+    <p class="sc-rtitle">집에서 쉬며 지켜보세요</p>
+    <p class="sc-rtext">물을 충분히 마시고 푹 쉬세요. 감기몸살은 대개 1주일 안에 좋아집니다. 65세 이상이거나 만성질환이 있다면 일찍 진료를 받는 것이 좋습니다.</p>
+    <p class="sc-soft">그래도 걱정되면 <a href="tel:051-802-7550">전화로 문의</a>하시거나 예약 없이 들러 주세요.</p>
+    <button type="button" class="sc-reset">↺ 다시 해 보기</button>
   </div>
-
-  <div class="sr-screen" id="r-cough" hidden>
-    <div class="sr-verdict">→ 호흡기내과</div>
-    <p class="sr-vtitle">폐렴 같은 합병증을 확인해야 합니다</p>
-    <p class="sr-vtext">열이 3일 넘게 떨어지지 않거나 내렸다가 다시 오르고 기침·누런 가래가 심해지면 폐렴일 수 있습니다. 청진과 <strong>흉부 X선</strong>으로 폐를 확인합니다. 흉부 X선은 원내에서 바로 찍습니다.</p>
-    <div class="sr-cta"><a class="sr-call" href="tel:051-802-7550">☎ 051-802-7550 지금 전화</a><a class="sr-map" href="https://naver.me/FG72nreF" target="_blank" rel="noopener noreferrer">📍 서면역 7번출구 5분</a></div>
-    <p class="sr-note">예약 없이 진료시간 내 방문 가능 · 부산백병원 14년 교수 출신 원장 진료</p>
-    <button class="sr-restart" data-go="sr-start">← 다른 증상 선택</button>
+  <div class="sc-result" id="sc-a" hidden>
+    <span class="sc-badge" style="background:#e8a317">결과 · 오늘 진료 권장</span>
+    <p class="sc-rtitle">오늘 내과 진료를 권합니다</p>
+    <p class="sc-rtext">독감이라면 2일 안에 치료를 시작해야 효과가 큽니다. 독감·코로나 신속항원검사를 원내에서 하고 10~15분 안에 결과를 봅니다. 예약 없이 오셔도 됩니다.</p>
+    <p class="sc-today">🕐 평일 오전 9시 15분 ~ 오후 6시 15분 · 토요일 오후 2시까지</p><div class="sc-cta"><a class="sc-call" href="tel:051-802-7550">☎ 051-802-7550 전화하기</a><a class="sc-map" href="https://naver.me/FG72nreF" target="_blank" rel="noopener noreferrer">📍 네이버 지도 길찾기</a></div>
+    <button type="button" class="sc-reset">↺ 다시 해 보기</button>
   </div>
-
-  <div class="sr-screen" id="r-gi" hidden>
-    <div class="sr-verdict">→ 내과 진료</div>
-    <p class="sr-vtitle">장염일 수 있습니다</p>
-    <p class="sr-vtext">오한과 함께 구토·설사가 시작됐다면 겨울에 흔한 노로바이러스 장염일 수 있습니다. 물을 조금씩 자주 마시고 <strong>물도 못 넘기거나 소변이 줄면</strong> 진료를 받으세요.</p>
-    <div class="sr-cta"><a class="sr-call" href="tel:051-802-7550">☎ 051-802-7550 지금 전화</a><a class="sr-map" href="https://naver.me/FG72nreF" target="_blank" rel="noopener noreferrer">📍 서면역 7번출구 5분</a></div>
-    <p class="sr-note">예약 없이 진료시간 내 방문 가능 · 원장이 먼저 진료한 뒤 필요하면 수액실에서 수액을 맞습니다</p>
-    <button class="sr-restart" data-go="sr-start">← 다른 증상 선택</button>
+  <div class="sc-result" id="sc-r" hidden>
+    <span class="sc-badge" style="background:#c2410c">결과 · 지금 바로 응급</span>
+    <p class="sc-rtitle">지금 바로 119에 연락하세요</p>
+    <p class="sc-rtext">숨이 많이 차거나 입술이 파래지는 것은 응급 신호입니다. 병원을 고르지 말고 바로 119에 연락하세요.</p>
+    <div class="sc-cta"><a class="sc-119" href="tel:119">☎ 119 바로 전화</a></div>
+    <button type="button" class="sc-reset">↺ 다시 해 보기</button>
   </div>
-
-  <div class="sr-screen" id="r-emer" hidden>
-    <div class="sr-verdict warn">지금 바로 119</div>
-    <p class="sr-vtitle">응급 상황일 수 있습니다</p>
-    <p class="sr-vtext">숨이 많이 차거나 입술이 파래지거나 정신이 흐려지면 병원을 고르지 말고 <strong>바로 119에 연락</strong>하세요.</p>
-    <div class="sr-cta"><a class="sr-call" href="tel:119" style="background:#c2410c;box-shadow:none;">☎ 119 바로 전화</a></div>
-    <p class="sr-note">65세 이상·임신 중·만성질환이 있다면 더 조심하세요</p>
-    <button class="sr-restart" data-go="sr-start">← 다른 증상 선택</button>
-  </div>
+  <p class="sc-foot">진단이 아니라 어디로 가면 좋을지 알려 드리는 안내입니다. 걱정되면 언제든 전화로 문의하세요.</p>
 </div>
 <script>
 (function(){
-  var root=document.getElementById('symptom-router');
-  if(!root)return;
-  function show(id){
-    root.querySelectorAll('.sr-screen').forEach(function(s){s.hidden=(s.id!==id);});
-    if(id!=='sr-start'){root.scrollIntoView({behavior:'smooth',block:'start'});}
-    if(typeof gtag==='function'){try{gtag('event','symptom_router',{'result':id});}catch(e){}}
+  var root=document.getElementById('symptom-check'); if(!root)return;
+  var screens=root.querySelectorAll('.sc-screen'), steps=root.querySelectorAll('.sc-step');
+  var res={g:root.querySelector('#sc-g'),a:root.querySelector('#sc-a'),r:root.querySelector('#sc-r')};
+  var picks=[], cur=0;
+  // 공휴일 (월력요항 기준, 2027-02까지 확인). After LIVE_UNTIL the line shows plain hours, not live status.
+  var HOLI=['2026-12-25','2027-01-01','2027-02-06','2027-02-07','2027-02-08','2027-02-09'], LIVE_UNTIL='2027-02-28';
+  var PLAIN='평일 오전 9시 15분 ~ 오후 6시 15분 · 토요일 오후 2시까지 · 일요일·공휴일 휴진';
+  function today(now){
+    var k=new Date((now||Date.now())+9*3600*1000), d=k.getUTCDay(), m=k.getUTCHours()*60+k.getUTCMinutes();
+    var ymd=k.toISOString().slice(0,10);
+    if(ymd>LIVE_UNTIL) return PLAIN;
+    var NEXT='다음 진료일 오전 9시 15분부터 진료합니다';
+    if(HOLI.indexOf(ymd)>=0) return '오늘은 공휴일 휴진입니다 · '+NEXT;
+    if(d===0) return '오늘은 일요일 휴진입니다 · '+NEXT;
+    var open=555, close=(d===6?840:1095);
+    if(m<open) return '오늘 오전 9시 15분부터 진료합니다 · 예약 없이 오셔도 됩니다';
+    if(m>=close) return '오늘 진료는 끝났습니다 · '+NEXT;
+    if(d!==6&&m>=770&&m<830) return '지금은 점심시간입니다 · 오후 1시 50분부터 다시 진료합니다';
+    return d===6?'지금 진료 중 · 오늘은 오후 2시까지 (점심시간 없음)':'지금 진료 중 · 오늘은 오후 6시 15분까지 (점심 12:50~13:50)';
+  }
+  function show(i){
+    cur=i;
+    screens.forEach(function(s,j){ s.hidden=(j!==i); });
+    Object.keys(res).forEach(function(k){ res[k].hidden=true; });
+    steps.forEach(function(s,j){ s.classList.toggle('on', j<=i); });
+    keep();
+  }
+  function keep(){ var t=root.getBoundingClientRect().top; if(t<0||t>window.innerHeight*0.5){ root.scrollIntoView({behavior:'smooth',block:'start'}); } }
+  function finish(){
+    var lv = picks.indexOf('r')>=0 ? 'r' : (picks.indexOf('a')>=0 ? 'a' : 'g');
+    screens.forEach(function(s){ s.hidden=true; });
+    steps.forEach(function(s){ s.classList.add('on'); });
+    Object.keys(res).forEach(function(k){ res[k].hidden=(k!==lv); });
+    if(lv==='a'){ var td=res.a.querySelector('.sc-today'); if(td) td.textContent='🕐 '+today(); }
+    if(typeof gtag==='function'){try{gtag('event','symptom_check',{'result':lv});}catch(e){}}
+    keep();
   }
   root.addEventListener('click',function(e){
-    var b=e.target.closest('[data-go]');
-    if(!b)return;
-    show(b.getAttribute('data-go'));
+    var b=e.target.closest('[data-l]');
+    if(b){ picks[cur]=b.getAttribute('data-l'); picks.length=cur+1;
+      if(picks[cur]==='r'||cur===screens.length-1) finish(); else show(cur+1); return; }
+    if(e.target.closest('.sc-back')){ if(cur>0) show(cur-1); return; }
+    if(e.target.closest('.sc-reset')){ picks=[]; show(0); }
   });
 })();
 </script>
@@ -364,127 +396,6 @@
         <div class="tp-card reveal"><span class="tp-card-tag">열</span><h3>독감은 38도 이상 고열</h3><p>감기는 열이 없거나 낮은 경우가 많습니다. 독감은 처음부터 열이 높게 오릅니다.</p></div>
         <div class="tp-card reveal"><span class="tp-card-tag">몸살</span><h3>독감은 일어나기 힘들 정도</h3><p>감기몸살은 일상생활이 가능한 경우가 많습니다. 독감은 오한·두통·근육통이 심합니다.</p></div>
         <div class="tp-card reveal"><span class="tp-card-tag">치료</span><h3>독감은 2일 안에</h3><p>감기는 쉬면서 증상을 줄이는 치료를 합니다. 독감은 2일 안에 치료약을 시작해야 효과가 큽니다.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="tp-section tp-soft">
-    <div class="tp-inner">
-      <p class="tp-kicker reveal">증상 체크리스트</p>
-      <h2 class="tp-h2 reveal">내 증상을 체크해 보세요</h2>
-      <p class="tp-p reveal">해당하는 증상을 누를 때마다 게이지가 움직입니다. 지금 어디로 가면 좋을지 바로 알려 드립니다.</p>
-      <div class="reveal">
-<style>
-#symptom-check{border:1.5px solid #e8edd8;border-radius:18px;background:#fff;padding:22px 20px;margin:22px 0 10px;box-shadow:0 4px 18px rgba(0,0,0,0.06);}
-#symptom-check *{font-family:-apple-system,'Hiragino Sans','Noto Sans CJK JP','Malgun Gothic',sans-serif !important;}
-.sc-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px;}
-.sc-title{font-size:15px;font-weight:800;color:#5a7a1e;}
-.sc-count{font-size:14px;font-weight:700;color:#64748b;white-space:nowrap;}
-.sc-gauge{height:14px;border-radius:7px;background:#eef1f4;overflow:hidden;}
-.sc-fill{height:100%;width:0;border-radius:7px;background:#83a731;transition:width .35s ease,background .35s ease;}
-.sc-scale{display:flex;justify-content:space-between;font-size:12.5px;color:#8b95a1;margin:6px 2px 16px;font-weight:600;}
-.sc-group{font-size:13.5px;font-weight:800;color:#4b5563;margin:14px 0 8px;}
-.sc-items{display:flex;flex-wrap:wrap;gap:8px;}
-.sc-item{background:#fff;border:1.5px solid #dbe2ea;border-radius:22px;padding:10px 14px;font-size:15px;font-weight:600;color:#1f2937;cursor:pointer;line-height:1.35;text-align:left;transition:all .15s ease;}
-.sc-item::before{content:"○ ";color:#9ca3af;}
-.sc-item[aria-pressed="true"]{background:#f4f9e8;border-color:#83a731;color:#3f5a12;}
-.sc-item[aria-pressed="true"]::before{content:"✓ ";color:#5a7a1e;font-weight:800;}
-.sc-item.sc-r[aria-pressed="true"]{background:#fff1ec;border-color:#c2410c;color:#9a3412;}
-.sc-item.sc-r[aria-pressed="true"]::before{color:#c2410c;}
-.sc-result{margin-top:18px;border-radius:14px;padding:16px 16px 12px;background:#f8fafc;}
-.sc-result[hidden]{display:none;}
-.sc-badge{display:inline-block;font-size:13.5px;font-weight:800;color:#fff;padding:5px 14px;border-radius:16px;margin-bottom:8px;}
-.sc-rtitle{font-size:19px;font-weight:800;color:#1a2e44;margin:0 0 6px;line-height:1.4;}
-.sc-rtext{font-size:15px;color:#374151;line-height:1.7;margin:0 0 12px;}
-.sc-today{font-size:14.5px;font-weight:700;color:#3f5a12;background:#f4f9e8;border-radius:10px;padding:9px 12px;margin:0 0 12px;}
-.sc-cta{display:flex;flex-wrap:wrap;gap:8px;}
-.sc-cta a{flex:1;min-width:160px;text-align:center;font-size:16px;font-weight:800;padding:12px 14px;border-radius:12px;text-decoration:none !important;}
-.sc-call{background:#83a731;color:#fff !important;}
-.sc-map{background:#fff;border:1.5px solid #83a731;color:#5a7a1e !important;}
-.sc-119{background:#c2410c;color:#fff !important;}
-.sc-soft{font-size:14px;color:#64748b;margin:0;}
-.sc-soft a{color:#5a7a1e;font-weight:700;}
-.sc-foot{font-size:12.5px;color:#8b95a1;margin:12px 0 0;line-height:1.6;}
-.sc-reset{background:none;border:none;color:#83a731;font-size:14px;font-weight:700;cursor:pointer;padding:6px 0;margin-top:6px;}
-</style>
-<div id="symptom-check" role="group" aria-label="증상 체크리스트">
-  <div class="sc-top"><span class="sc-title">해당하는 증상을 모두 눌러 보세요</span><span class="sc-count">체크 0개</span></div>
-  <div class="sc-gauge"><div class="sc-fill"></div></div>
-  <div class="sc-scale"><span>집에서</span><span>오늘 진료</span><span>응급</span></div>
-    <p class="sc-group">가벼운 증상</p>
-    <div class="sc-items">
-      <button type="button" class="sc-item sc-g" data-l="g" aria-pressed="false">몸이 으슬으슬해요</button>
-      <button type="button" class="sc-item sc-g" data-l="g" aria-pressed="false">콧물·목 아픔이 있어요</button>
-      <button type="button" class="sc-item sc-g" data-l="g" aria-pressed="false">근육이 조금 쑤셔요</button>
-    </div>
-    <p class="sc-group">오늘 진료가 필요한 신호</p>
-    <div class="sc-items">
-      <button type="button" class="sc-item sc-a" data-l="a" aria-pressed="false">갑자기 38도 이상 열이 났어요</button>
-      <button type="button" class="sc-item sc-a" data-l="a" aria-pressed="false">열이 3일 넘게 가요</button>
-      <button type="button" class="sc-item sc-a" data-l="a" aria-pressed="false">누런 가래와 기침이 심해져요</button>
-      <button type="button" class="sc-item sc-a" data-l="a" aria-pressed="false">며칠째 제대로 못 먹었어요</button>
-      <button type="button" class="sc-item sc-a" data-l="a" aria-pressed="false">65세 이상이거나 만성질환이 있어요</button>
-    </div>
-    <p class="sc-group">응급 신호</p>
-    <div class="sc-items">
-      <button type="button" class="sc-item sc-r" data-l="r" aria-pressed="false">숨쉬기가 매우 힘들어요</button>
-      <button type="button" class="sc-item sc-r" data-l="r" aria-pressed="false">입술이 파래요</button>
-      <button type="button" class="sc-item sc-r" data-l="r" aria-pressed="false">정신이 흐려져요</button>
-    </div>
-  <div class="sc-result" id="sc-g" hidden>
-    <span class="sc-badge" style="background:#83a731">1단계 · 집에서 지켜보기</span>
-    <p class="sc-rtitle">집에서 쉬며 지켜보세요</p>
-    <p class="sc-rtext">물을 충분히 마시고 푹 쉬세요. 감기몸살은 대개 1주일 안에 좋아집니다. 열이 오르면 다시 체크해 보세요.</p>
-    <p class="sc-soft">그래도 걱정되면 <a href="tel:051-802-7550">전화로 문의</a>하시거나 예약 없이 들러 주세요.</p>
-  </div>
-  <div class="sc-result" id="sc-a" hidden>
-    <span class="sc-badge" style="background:#e8a317">2단계 · 오늘 진료 권장</span>
-    <p class="sc-rtitle">오늘 내과 진료를 권합니다</p>
-    <p class="sc-rtext">독감이라면 2일 안에 치료를 시작해야 효과가 큽니다. 독감·코로나 신속항원검사를 원내에서 하고 10~15분 안에 결과를 봅니다. 예약 없이 오셔도 됩니다.</p>
-    <p class="sc-today">🕐 평일 오전 9시 15분 ~ 오후 6시 15분 · 토요일 오후 2시까지</p><div class="sc-cta"><a class="sc-call" href="tel:051-802-7550">☎ 051-802-7550 전화</a><a class="sc-map" href="https://naver.me/FG72nreF" target="_blank" rel="noopener noreferrer">📍 네이버 지도 길찾기</a></div>
-  </div>
-  <div class="sc-result" id="sc-r" hidden>
-    <span class="sc-badge" style="background:#c2410c">3단계 · 지금 바로 응급</span>
-    <p class="sc-rtitle">지금 바로 119에 연락하세요</p>
-    <p class="sc-rtext">숨이 많이 차거나 입술이 파래지는 것은 응급 신호입니다. 병원을 고르지 말고 바로 119에 연락하세요.</p>
-    <div class="sc-cta"><a class="sc-119" href="tel:119">☎ 119 바로 전화</a></div>
-  </div>
-  <button type="button" class="sc-reset">↺ 다시 체크하기</button>
-  <p class="sc-foot">진단이 아니라 어디로 가면 좋을지 알려 드리는 안내입니다. 걱정되면 언제든 전화로 문의하세요.</p>
-</div>
-<script>
-(function(){
-  var root=document.getElementById('symptom-check'); if(!root)return;
-  var items=root.querySelectorAll('.sc-item'), fill=root.querySelector('.sc-fill'), cnt=root.querySelector('.sc-count');
-  var res={g:root.querySelector('#sc-g'),a:root.querySelector('#sc-a'),r:root.querySelector('#sc-r')};
-  var W={none:'0%',g:'34%',a:'67%',r:'100%'}, C={none:'#83a731',g:'#83a731',a:'#e8a317',r:'#c2410c'}, last='none';
-  function today(){
-    var k=new Date(Date.now()+9*3600*1000), d=k.getUTCDay(), m=k.getUTCHours()*60+k.getUTCMinutes();
-    var open=555, close=(d===6?840:1095);
-    if(d===0) return '오늘은 일요일 휴진입니다 · 월요일 오전 9시 15분부터 진료합니다';
-    if(m<open) return '오늘 오전 9시 15분부터 진료합니다 · 예약 없이 오셔도 됩니다';
-    if(m>=close) return d===6?'오늘 진료는 끝났습니다 · 월요일 오전 9시 15분부터 진료합니다':'오늘 진료는 끝났습니다 · 내일 오전 9시 15분부터 진료합니다';
-    if(d!==6&&m>=770&&m<830) return '지금은 점심시간입니다 · 오후 1시 50분부터 다시 진료합니다';
-    return d===6?'지금 진료 중 · 오늘은 오후 2시까지 (점심시간 없음)':'지금 진료 중 · 오늘은 오후 6시 15분까지 (점심 12:50~13:50)';
-  }
-  var td=root.querySelector('.sc-today');
-  function update(){
-    var n=0, lv='none';
-    items.forEach(function(b){ if(b.getAttribute('aria-pressed')==='true'){ n++; var l=b.getAttribute('data-l');
-      if(l==='r'||(l==='a'&&lv!=='r')||(l==='g'&&lv==='none')) lv=l; } });
-    cnt.textContent='체크 '+n+'개';
-    fill.style.width=W[lv]; fill.style.background=C[lv];
-    Object.keys(res).forEach(function(k){ res[k].hidden=(k!==lv); });
-    if(lv==='a'&&td) td.textContent='🕐 '+today();
-    if(lv!==last){ last=lv; if(lv!=='none'&&typeof gtag==='function'){try{gtag('event','symptom_check',{'result':lv});}catch(e){}} }
-  }
-  root.addEventListener('click',function(e){
-    var b=e.target.closest('.sc-item');
-    if(b){ b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')==='true'?'false':'true'); update(); return; }
-    if(e.target.closest('.sc-reset')){ items.forEach(function(x){x.setAttribute('aria-pressed','false');}); update(); }
-  });
-})();
-</script>
       </div>
     </div>
   </section>
