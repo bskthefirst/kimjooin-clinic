@@ -797,4 +797,40 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://kimjooin.com/blog/han-guo-kan-bing-gua-shen-me-ke-nei-ke-er-bi-hou-ke-yao-dian.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kimjooin.com/blog/han-guo-kan-bing-gua-shen-me-ke-nei-ke-er-bi-hou-ke-yao-dian-zh-hant.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kimjooin.com/blog/fu-shan-chang-wei-xing-gan-mao-shi-wu-zhong-du-shen-me-shi-hou-kan-yi-sheng.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kimjooin.com/blog/fu-shan-chang-wei-xing-gan-mao-shi-wu-zhong-du-shen-me-shi-hou-kan-yi-sheng-zh-hant.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kimjooin.com/blog/kankoku-de-nanika-ni-iku-naika-jibika-yakkyoku.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kimjooin.com/blog/busan-ichou-kaze-shokuchudoku-byoin-ni-iku-toki.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
